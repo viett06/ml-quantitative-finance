@@ -1,6 +1,10 @@
 # Core data handling
 pandas
 numpy
+# Parquet read/write (credit-risk: cache the Lending Club CSV as parquet)
+pyarrow
+# Download datasets from Kaggle (credit-risk: Lending Club)
+kagglehub
 
 # Market data download
 yfinance
@@ -29,6 +33,8 @@ matplotlib
 # Jupyter Notebook
 notebook
 ipykernel
+# Progress bars inside notebooks (used by kagglehub/tqdm)
+ipywidgets
 
 # Computer vision (YOLOv8 project)
 fastapi

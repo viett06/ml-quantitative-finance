@@ -25,3 +25,6 @@ dist/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Credit-risk datasets (large, downloaded from Kaggle)
+credit-risk/data/
