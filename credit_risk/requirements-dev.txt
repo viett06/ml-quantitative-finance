@@ -1,0 +1,6 @@
+-r requirements.txt
+# Training (python -m credit_model.train) and tests
+pyarrow
+scikit-learn
+pytest
+httpx

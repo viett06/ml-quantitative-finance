@@ -1,0 +1,19 @@
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    location / {
+        # Bắt trình duyệt hỏi lại server mỗi lần → build mới có hiệu lực ngay, không kẹt HTML cũ trong cache.
+        add_header Cache-Control "no-cache";
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /gateway/ {
+        resolver 127.0.0.11 valid=10s ipv6=off;
+        set $api_upstream http://api:8000;
+        rewrite ^/gateway/(.*)$ ${API_V1_PREFIX}${SCORING_PREFIX}/$1 break;
+        proxy_pass $api_upstream;
+        proxy_read_timeout 30s;
+    }
+}

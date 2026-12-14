@@ -122,7 +122,7 @@ Mở notebook trong `app/model-ml/`, chọn kernel **Python (quant_ml venv)** v�
 
 ### 1. Logistic Regression với scikit-learn: accuracy cao đã đủ chưa?
 
-Notebook: [train-logistic-regression.ipynb](app/model-ml/train-logistic-regression.ipynb).
+Notebook: [train-logistic-regression.ipynb](learn-base-ml/model-ml/train-logistic-regression.ipynb).
 
 **Câu hỏi:** Nếu phần lớn ảnh không phải số 7, một mô hình luôn đoán “không phải số 7” có thể có accuracy cao. Vậy làm sao biết mô hình thực sự nhận ra số 7?
 
@@ -141,7 +141,7 @@ Output đang lưu cho thấy các tập có kích thước lần lượt là **1
 
 ### 2. Logistic Regression bằng NumPy: hiểu mô hình từ công thức
 
-Notebook: [train-logistic-regression-math.ipynb](app/model-ml/train-logistic-regression-math.ipynb).
+Notebook: [train-logistic-regression-math.ipynb](learn-base-ml/model-ml/train-logistic-regression-math.ipynb).
 
 Bài này tự triển khai các thành phần chính của Logistic Regression:
 
@@ -182,7 +182,7 @@ Các con số này mô tả thí nghiệm trên dữ liệu giả lập trong no
 
 ### 3. Đánh giá sai số ước lượng khoảng cách
 
-Các file: [test_data.py](app/data/test_data.py), [evaluation.py](app/data/evaluation.py), [distance_dataset.csv](app/data/distance_dataset.csv).
+Các file: [test_data.py](learn-base-ml/data/test_data.py), [evaluation.py](learn-base-ml/data/evaluation.py), [distance_dataset.csv](learn-base-ml/data/distance_dataset.csv).
 
 Chạy ví dụ tính sai số bằng các phép toán Python cơ bản:
 
@@ -220,7 +220,7 @@ Trong bài đánh giá, tiêu cự mặc định là `800` pixel và chiều r�
 
 ### 4. Computer Vision: nhận diện xe và ước lượng khoảng cách
 
-Mã nguồn: [vision_core.py](app/ml_service/vision_core.py) và [vision_orchestration.py](app/ml_service/vision_orchestration.py).
+Mã nguồn: [vision_core.py](learn-base-ml/ml_service/vision_core.py) và [vision_orchestration.py](learn-base-ml/ml_service/vision_orchestration.py).
 
 Pipeline hiện tại:
 
@@ -265,7 +265,7 @@ OpenCV mở cửa sổ hiển thị kết quả; nhấn **`q`** để dừng. C�
 
 ### 5. Học không giám sát cho chiến lược giao dịch
 
-Mã nguồn: [unsupervised.py](app/ml_service/unsupervised.py).
+Mã nguồn: [unsupervised.py](learn-base-ml/ml_service/unsupervised.py).
 
 Hướng nghiên cứu được ghi trong script là xây dựng chuỗi xử lý:
 
