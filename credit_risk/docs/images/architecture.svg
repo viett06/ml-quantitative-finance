@@ -1,0 +1,666 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1960 1330" width="1960" height="1330">
+<rect width="1960" height="1330" fill="#ffffff"/>
+<text x="40" y="52" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="28" fill="#1e1e1e" text-anchor="start" font-weight="bold"><tspan x="40" dy="0">Credit Risk Scoring — System Architecture</tspan></text>
+<text x="40" y="78" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="14" fill="#495057" text-anchor="start" font-weight="normal"><tspan x="40" dy="0">PD model cho đơn vay Lending Club · từ dữ liệu → huấn luyện → phục vụ → giám sát</tspan></text>
+<rect x="1480.3" y="29.1" width="380" height="60" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M1480.5,30.4 Q1669.4,29.2 1860.8,29.2" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1479.0,30.0 Q1669.6,27.6 1858.3,28.9" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1859.4,30.2 Q1860.4,60.1 1860.6,89.0" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1859.4,28.8 Q1861.5,61.0 1861.6,89.4" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1860.7,90.2 Q1668.9,88.9 1480.6,90.5" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1859.6,90.2 Q1670.2,92.4 1481.2,90.4" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1480.4,89.1 Q1481.0,60.2 1479.5,29.6" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1478.6,89.2 Q1477.9,58.7 1480.5,29.5" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<rect x="1495.7" y="45.4" width="40" height="28" rx="10" fill="#e7f5ff" stroke="none"/>
+<path d="M1496.3,46.2 Q1515.3,47.2 1535.3,46.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1497.8,46.5 Q1514.3,45.4 1536.2,46.7" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1535.5,45.1 Q1537.0,60.8 1535.6,73.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1537.4,45.3 Q1534.5,62.2 1536.6,73.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1535.5,73.5 Q1517.2,73.9 1496.1,73.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1535.6,73.0 Q1516.4,76.0 1497.8,74.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1495.2,74.3 Q1494.9,58.7 1496.6,45.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1497.8,74.1 Q1493.8,59.4 1497.7,47.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="1546" y="65" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="13" fill="#1e1e1e" text-anchor="start" font-weight="normal"><tspan x="1546" dy="0">đã triển khai</tspan></text>
+<rect x="1665.0" y="46.4" width="40" height="28" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1665.5,46.3 Q1686.5,46.1 1705.2,45.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1706.8,45.5 Q1705.9,61.3 1706.0,73.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1705.6,74.3 Q1687.2,75.0 1666.2,73.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1666.6,74.1 Q1666.7,60.1 1665.0,45.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1716" y="65" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="13" fill="#5c5f66" text-anchor="start" font-weight="normal"><tspan x="1716" dy="0">dự kiến (planned)</tspan></text>
+<rect x="39.0" y="130.9" width="520" height="320" rx="10" fill="#f8f0fc" stroke="none"/>
+<path d="M39.6,129.1 Q301.1,130.9 560.8,130.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M38.4,130.9 Q297.9,129.9 561.0,128.7" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M559.5,130.7 Q559.9,290.1 559.8,449.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M558.9,129.3 Q560.2,291.2 561.8,450.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M559.2,449.4 Q299.8,450.0 39.7,450.2" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M558.5,450.5 Q298.6,448.6 39.0,451.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M39.5,450.3 Q41.0,288.8 39.4,129.3" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M39.9,451.0 Q42.2,290.4 41.1,128.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<rect x="57.2" y="115.9" width="163.39999999999998" height="28" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M58.5,116.3 Q139.5,115.9 222.4,115.2" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M59.3,115.1 Q139.2,115.2 220.3,115.8" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M220.9,116.8 Q221.2,129.4 221.3,144.7" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M223.2,117.2 Q221.7,127.7 223.1,145.5" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M221.4,143.4 Q140.7,143.1 57.8,143.1" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M220.6,145.0 Q139.1,146.4 57.8,143.7" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M58.1,144.4 Q59.3,131.4 57.3,115.6" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M58.2,144.9 Q60.4,130.4 56.4,116.3" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<text x="139.7" y="135" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="14" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="139.7" dy="0">Developer &amp; CI/CD</tspan></text>
+<rect x="600.0" y="130.7" width="1260" height="320" rx="10" fill="#e7f5ff" stroke="none"/>
+<path d="M599.2,129.4 Q1229.0,131.3 1860.2,130.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M601.4,129.1 Q1228.7,128.1 1860.3,130.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1860.0,130.9 Q1859.8,290.2 1859.4,450.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1860.6,129.3 Q1858.7,289.5 1859.3,450.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1861.0,451.0 Q1228.8,449.9 599.1,449.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1861.4,451.4 Q1228.8,452.2 599.5,448.8" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M600.2,451.0 Q600.9,290.6 600.3,129.0" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M600.6,451.6 Q601.6,289.0 598.7,128.6" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<rect x="617.2" y="116.1" width="130.6" height="28" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M618.4,115.4 Q682.7,116.3 748.9,115.5" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M619.2,114.5 Q683.2,118.0 748.3,115.2" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M748.9,115.5 Q747.2,130.8 749.1,144.1" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M747.1,117.4 Q748.2,127.5 750.1,144.2" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M747.9,143.3 Q684.2,144.2 617.6,144.8" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M750.0,143.0 Q684.8,145.8 617.1,142.6" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M617.8,144.2 Q618.8,131.1 617.3,116.9" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M619.1,145.4 Q619.8,132.4 616.3,116.9" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<text x="683.3" y="135" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="14" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="683.3" dy="0">Data Platform</tspan></text>
+<rect x="39.7" y="500.9" width="820" height="380" rx="10" fill="#ebfbee" stroke="none"/>
+<path d="M40.6,499.5 Q450.8,501.0 860.6,499.2" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M39.0,501.1 Q451.9,501.8 859.9,499.3" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M859.0,499.4 Q860.8,689.2 859.7,880.7" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M860.5,499.6 Q862.4,688.9 861.7,880.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M860.9,879.4 Q451.2,878.9 40.9,879.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M860.8,879.3 Q448.0,879.7 40.4,880.0" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M39.5,880.4 Q39.7,690.2 39.0,500.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M40.9,880.6 Q40.2,691.1 39.5,498.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<rect x="58.3" y="485.7" width="228.99999999999997" height="28" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M58.4,485.6 Q172.0,487.0 286.6,485.8" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M56.7,485.7 Q172.0,485.0 288.6,486.6" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M286.6,486.1 Q288.1,500.3 286.0,513.6" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M287.6,485.9 Q286.6,500.4 286.8,513.0" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M287.6,513.3 Q172.4,515.1 57.2,514.0" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M288.1,514.9 Q173.2,513.2 58.6,513.0" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M57.5,514.0 Q57.2,498.7 58.7,485.1" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M56.9,514.7 Q57.6,500.7 58.0,485.1" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<text x="172.5" y="505" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="14" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="172.5" dy="0">Training &amp; Model Registry</tspan></text>
+<rect x="900.3" y="499.0" width="960" height="380" rx="10" fill="#fff0f6" stroke="none"/>
+<path d="M899.2,499.9 Q1380.7,500.8 1859.4,500.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M899.1,501.3 Q1380.1,497.7 1859.8,501.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1860.2,500.9 Q1860.5,691.4 1860.8,880.2" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1861.2,500.2 Q1861.1,690.0 1861.4,880.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1859.5,880.3 Q1379.9,879.3 900.5,880.0" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1858.5,879.2 Q1380.6,878.9 899.2,879.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M899.5,880.4 Q900.1,689.0 900.4,499.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M899.7,878.9 Q899.5,690.2 899.7,501.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<rect x="918.2" y="486.4" width="327.4" height="28" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M917.8,485.0 Q1082.7,486.7 1245.1,486.5" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M917.7,486.9 Q1083.5,488.3 1245.6,486.4" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1245.3,485.1 Q1244.6,499.2 1245.1,514.4" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1245.3,484.7 Q1244.9,498.3 1245.8,512.3" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1244.5,514.3 Q1081.4,514.2 917.3,513.9" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M1244.4,513.4 Q1079.4,513.4 918.9,513.6" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M917.5,513.2 Q918.7,500.9 917.0,486.1" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M918.5,515.0 Q920.5,499.2 918.5,486.9" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<text x="1081.7" y="505" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="14" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1081.7" dy="0">Serving — Docker Compose → Kubernetes</tspan></text>
+<rect x="40.9" y="929.4" width="1820" height="360" rx="10" fill="#fff9db" stroke="none"/>
+<path d="M39.3,930.3 Q948.7,929.0 1860.1,929.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M38.8,930.4 Q951.0,931.3 1860.9,928.6" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1859.2,929.1 Q1860.9,1111.3 1859.6,1290.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1860.8,928.5 Q1862.3,1109.5 1860.7,1290.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1860.7,1290.2 Q948.9,1290.8 39.2,1291.0" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1859.7,1289.5 Q951.4,1289.2 40.0,1289.4" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M39.2,1290.9 Q41.0,1110.9 40.3,930.7" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M40.8,1291.7 Q41.0,1109.7 39.2,931.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<rect x="58.1" y="916.0" width="237.2" height="28" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M57.5,916.7 Q176.4,916.6 295.9,915.2" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M57.9,916.4 Q178.5,914.7 294.8,914.3" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M294.6,916.6 Q296.2,929.1 294.9,944.8" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M293.4,917.6 Q296.2,928.9 293.7,944.8" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M295.6,944.3 Q176.6,944.7 58.0,944.6" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M295.9,943.3 Q174.5,942.6 58.3,943.9" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M58.5,943.7 Q58.1,929.8 58.4,915.5" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<path d="M56.9,942.6 Q56.7,928.1 58.1,916.9" stroke="#1e1e1e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+<text x="176.6" y="935" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="14" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="176.6" dy="0">Observability &amp; Retraining</tspan></text>
+<rect x="69.4" y="179.4" width="170" height="70" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M71.0,180.0 Q155.0,180.6 239.6,179.2" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M68.8,178.3 Q153.5,178.6 240.1,179.2" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M240.4,179.3 Q241.3,215.1 240.7,250.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M239.9,179.8 Q241.9,215.4 238.9,248.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M240.6,249.8 Q156.2,249.9 69.1,250.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M240.2,249.3 Q152.8,248.2 71.8,248.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M70.6,249.5 Q70.7,215.3 70.0,179.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M71.8,249.3 Q69.7,216.8 70.4,180.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="155.0" y="211.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="155.0" dy="0">👩‍💻 Developer</tspan></text>
+<text x="155.0" y="232.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="155.0" dy="0">code · notebook</tspan></text>
+<rect x="330.5" y="180.9" width="200" height="70" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M330.3,179.3 Q429.2,179.2 529.3,179.2" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M330.3,179.2 Q427.5,179.8 529.0,180.7" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M530.4,180.8 Q530.6,214.9 530.6,250.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M529.7,180.2 Q530.8,217.2 530.5,251.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M529.3,249.6 Q430.9,248.8 330.5,250.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M530.7,250.7 Q428.9,248.1 331.6,250.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M329.1,249.9 Q330.0,213.8 329.6,179.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M331.2,250.3 Q327.9,217.3 331.6,181.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="430.0" y="211.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="430.0" dy="0">🐙 GitHub</tspan></text>
+<text x="430.0" y="232.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="430.0" dy="0">repo quant_ml</tspan></text>
+<rect x="70.3" y="329.5" width="200" height="90" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M69.9,330.3 Q168.7,330.7 270.8,329.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M270.0,329.2 Q270.2,375.4 269.7,419.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M269.7,420.4 Q170.5,421.0 69.6,420.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M69.9,419.6 Q70.9,375.1 69.6,330.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="170.0" y="363.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="170.0" dy="0">GitHub Actions</tspan></text>
+<text x="170.0" y="384.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="170.0" dy="0">ruff · pytest</tspan><tspan x="170.0" dy="16">build Docker image</tspan></text>
+<rect x="203.8" y="320.0" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M204.1,319.8 Q235.4,320.4 263.4,319.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M204.9,318.9 Q235.3,320.6 264.2,321.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M263.2,320.9 Q263.8,330.6 264.2,339.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M264.2,318.5 Q262.3,330.3 265.8,341.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M264.7,340.0 Q233.9,338.9 204.4,340.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M265.7,339.1 Q232.9,341.7 204.2,339.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M204.8,340.7 Q205.2,330.0 203.6,320.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M204.0,341.2 Q203.6,332.2 203.2,319.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="234" y="334" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="234" dy="0">planned</tspan></text>
+<rect x="330.2" y="331.0" width="200" height="90" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M330.1,329.7 Q430.0,329.0 530.1,330.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M529.4,330.4 Q529.9,374.5 530.1,419.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M530.5,420.4 Q430.8,418.7 330.6,419.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M331.0,420.0 Q330.5,375.9 329.1,330.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="430.0" y="363.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="430.0" dy="0">Container Registry</tspan></text>
+<text x="430.0" y="384.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="430.0" dy="0">GHCR · image digest</tspan><tspan x="430.0" dy="16">Trivy scan</tspan></text>
+<rect x="464.2" y="320.7" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M464.1,319.9 Q495.0,319.8 524.4,319.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M463.9,321.7 Q494.8,318.3 523.4,320.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M524.7,320.7 Q524.4,331.0 523.8,339.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M525.3,318.3 Q525.1,331.3 522.4,340.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M524.5,339.9 Q495.2,341.4 463.2,340.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M524.7,341.5 Q495.9,339.7 462.4,341.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M463.3,340.1 Q463.4,329.6 464.1,320.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M465.3,340.4 Q462.3,327.9 463.1,321.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="494" y="334" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="494" dy="0">planned</tspan></text>
+<path d="M239.5,214.5 Q284.0,214.9 329.0,215.6" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M316.3,220.9 Q324.6,218.5 329.7,215.2" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M316.5,209.7 Q323.9,211.8 329.4,214.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="253.6" y="203.0" width="62.8" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="285.0" y="215.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="285.0" dy="0">git push</tspan></text>
+<path d="M430.1,250.1 Q430.0,269.3 431.0,289.6" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M429.5,290.1 Q301.3,290.4 170.4,290.5" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M170.0,290.8 Q168.7,310.3 169.6,330.6" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M164.3,317.2 Q167.3,323.1 170.4,330.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M176.3,317.8 Q173.4,324.4 170.3,329.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="255.4" y="278" width="89.19999999999999" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="300" y="290" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="300" dy="0">on push / PR</tspan></text>
+<path d="M270.5,374.2 Q299.8,375.2 329.6,375.5" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M317.1,381.9 Q322.6,377.0 330.1,375.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M317.6,369.0 Q324.4,371.3 330.6,375.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="639.7" y="179.2" width="760" height="70" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M640.9,180.7 Q1021.3,179.0 1400.4,181.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1399.7,180.6 Q1401.3,215.9 1399.0,250.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1400.3,250.2 Q1019.9,250.5 640.6,250.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M639.1,250.8 Q638.9,214.3 640.1,180.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1020.0" y="211.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1020.0" dy="0">🌀 Apache Airflow — orchestration</tspan></text>
+<text x="1020.0" y="232.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1020.0" dy="0">DAG: ingest → validate → build features → train → evaluate → register</tspan></text>
+<rect x="1333.4" y="169.1" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1333.6,169.8 Q1364.9,171.1 1393.3,170.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1332.5,171.4 Q1363.0,170.0 1392.7,169.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1394.9,169.8 Q1394.5,180.7 1394.5,189.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1394.0,169.7 Q1393.6,178.0 1395.6,188.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1394.9,190.7 Q1363.6,189.8 1333.2,190.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1393.5,189.6 Q1364.2,192.4 1332.9,188.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1334.3,190.3 Q1335.0,179.9 1334.2,169.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1332.7,190.2 Q1335.4,178.7 1332.4,171.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1364" y="184" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1364" dy="0">planned</tspan></text>
+<rect x="1439.4" y="179.4" width="390" height="70" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1439.3,180.8 Q1636.0,179.5 1829.0,180.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1829.5,179.3 Q1829.0,214.0 1830.3,249.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1829.5,249.6 Q1633.6,250.8 1439.3,249.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1440.5,250.0 Q1440.7,215.1 1440.6,180.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1635.0" y="211.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1635.0" dy="0">Data quality / contracts</tspan></text>
+<text x="1635.0" y="232.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1635.0" dy="0">Pandera · Great Expectations</tspan></text>
+<rect x="1763.2" y="170.0" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1764.6,170.7 Q1795.2,168.7 1824.0,169.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1763.9,169.6 Q1796.3,167.8 1824.7,170.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1823.2,170.2 Q1825.1,178.8 1823.1,189.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1823.4,171.8 Q1824.7,180.2 1824.1,189.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.4,190.7 Q1794.3,188.9 1764.3,190.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1823.8,189.0 Q1795.1,188.6 1763.4,189.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1763.9,190.3 Q1763.8,178.9 1763.7,169.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1765.2,188.5 Q1766.1,177.8 1762.5,170.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1794" y="184" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1794" dy="0">planned</tspan></text>
+<path d="M640,311 L640,399 A100.0,11 0 0 0 840,399 L840,311 A100.0,11 0 0 0 640,311 Z" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<ellipse cx="740.0" cy="311" rx="100.0" ry="11" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<text x="740.0" y="354.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="15" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="740.0" dy="0">Lending Club</tspan></text>
+<text x="740.0" y="374.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="740.0" dy="0">Kaggle (kagglehub)</tspan><tspan x="740.0" dy="16">accepted loans CSV</tspan></text>
+<path d="M900,311 L900,399 A110.0,11 0 0 0 1120,399 L1120,311 A110.0,11 0 0 0 900,311 Z" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<ellipse cx="1010.0" cy="311" rx="110.0" ry="11" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<text x="1010.0" y="354.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="15" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1010.0" dy="0">Raw parquet</tspan></text>
+<text x="1010.0" y="374.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1010.0" dy="0">data/raw/</tspan><tspan x="1010.0" dy="16">accepted.parquet</tspan></text>
+<path d="M1180,311 L1180,399 A115.0,11 0 0 0 1410,399 L1410,311 A115.0,11 0 0 0 1180,311 Z" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<ellipse cx="1295.0" cy="311" rx="115.0" ry="11" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<text x="1295.0" y="354.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="15" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1295.0" dy="0">Splits theo thời gian</tspan></text>
+<text x="1295.0" y="374.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1295.0" dy="0">train ≤ 2014-12</tspan><tspan x="1295.0" dy="16">val ≤ 2015-06 · test</tspan></text>
+<path d="M1470,311 L1470,399 A180.0,11 0 0 0 1830,399 L1830,311 A180.0,11 0 0 0 1470,311 Z" stroke="#868e96" stroke-width="1.6" fill="#f8f9fa" stroke-dasharray="7 6"/>
+<ellipse cx="1650.0" cy="311" rx="180.0" ry="11" stroke="#868e96" stroke-width="1.6" fill="#f8f9fa" stroke-dasharray="7 6"/>
+<text x="1650.0" y="354.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="15" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1650.0" dy="0">Feature store (Feast)</tspan></text>
+<text x="1650.0" y="374.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1650.0" dy="0">offline: PIT join</tspan><tspan x="1650.0" dy="16">online: Redis</tspan></text>
+<rect x="1764.6" y="288.1" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1763.7,287.2 Q1794.2,288.2 1823.7,288.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1764.8,289.7 Q1795.3,289.9 1824.4,287.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.3,287.4 Q1824.2,297.2 1823.2,308.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.3,289.1 Q1823.3,299.3 1825.2,309.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.3,307.1 Q1794.9,308.3 1764.9,308.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.7,307.3 Q1792.8,306.4 1763.4,306.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1763.8,307.3 Q1765.0,298.2 1764.3,287.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1763.7,307.4 Q1765.2,296.6 1763.5,288.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1794" y="302" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1794" dy="0">planned</tspan></text>
+<path d="M839.2,354.1 Q870.8,355.2 899.3,355.2" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M887.3,361.0 Q894.0,357.4 899.9,354.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M886.9,348.6 Q894.2,350.9 900.4,355.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="848.5" y="343.0" width="43.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="870.0" y="355.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="870.0" dy="0">cache</tspan></text>
+<path d="M1119.8,355.2 Q1150.5,353.7 1179.0,354.6" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1166.5,360.7 Q1172.7,357.0 1179.0,355.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1167.4,349.0 Q1172.6,351.7 1180.7,355.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1115.3" y="343.0" width="69.4" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="1150.0" y="355.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1150.0" dy="0">label</tspan><tspan x="1150.0" dy="16">+ leakage</tspan></text>
+<path d="M1409.1,354.0 Q1438.8,356.0 1470.8,355.7" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1457.4,360.8 Q1463.7,358.2 1469.2,354.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1457.2,349.7 Q1463.0,352.8 1470.8,354.2" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1020.2,250.0 Q1021.0,274.3 1019.8,299.6" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1013.3,287.0 Q1016.6,293.0 1019.2,300.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1026.5,287.6 Q1024.1,293.1 1020.6,299.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1635.2,250.5 Q1634.0,274.2 1635.3,299.4" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1629.5,287.5 Q1632.8,293.5 1634.9,300.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1641.2,287.7 Q1638.2,293.9 1635.3,299.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1603.6" y="263.0" width="62.8" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1635.0" y="275.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1635.0" dy="0">validate</tspan></text>
+<rect x="79.1" y="559.9" width="280" height="130" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M79.1,560.0 Q219.4,559.4 359.6,559.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M78.5,561.3 Q217.8,561.7 361.3,560.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M360.1,560.6 Q360.0,624.9 360.8,689.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M359.4,559.9 Q361.6,625.8 358.7,688.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M359.7,690.4 Q218.9,691.1 80.0,689.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M359.8,690.1 Q218.7,689.7 78.8,689.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M79.7,690.2 Q79.4,624.7 80.6,560.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M80.6,689.2 Q77.8,623.0 80.8,560.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="220.0" y="597.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="220.0" dy="0">🧮 credit_model.train</tspan></text>
+<text x="220.0" y="618.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="220.0" dy="0">preprocess (missing flag, log1p, one-hot)</tspan><tspan x="220.0" dy="16">NumPy LogReg · mini-batch GD · L2</tspan><tspan x="220.0" dy="16">Platt calibration</tspan><tspan x="220.0" dy="16">ngưỡng theo lợi nhuận</tspan></text>
+<path d="M420,571 L420,679 A100.0,11 0 0 0 620,679 L620,571 A100.0,11 0 0 0 420,571 Z" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<ellipse cx="520.0" cy="571" rx="100.0" ry="11" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<text x="520.0" y="624.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="15" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="520.0" dy="0">model.json</tspan></text>
+<text x="520.0" y="644.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="520.0" dy="0">artifacts/</tspan><tspan x="520.0" dy="16">credit_lr_v1</tspan></text>
+<rect x="660.8" y="560.7" width="170" height="130" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M659.3,559.7 Q744.5,560.2 830.9,560.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M661.6,559.3 Q744.5,560.5 829.6,561.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M830.7,560.5 Q830.9,625.5 830.4,690.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M829.5,559.5 Q830.7,624.6 828.8,689.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M829.5,689.3 Q746.3,690.0 659.2,690.7" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M831.2,691.4 Q743.0,691.4 658.3,689.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M659.8,689.3 Q660.7,624.0 660.7,560.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M659.8,689.7 Q661.6,623.3 660.6,559.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="745.0" y="605.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="745.0" dy="0">📄 model_report.md</tspan></text>
+<text x="745.0" y="626.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="745.0" dy="0">AUC · KS · Brier</tspan><tspan x="745.0" dy="16">calibration</tspan><tspan x="745.0" dy="16">profit curve</tspan></text>
+<rect x="79.9" y="759.6" width="280" height="90" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M80.1,759.6 Q220.7,759.9 360.6,759.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M360.9,761.0 Q360.9,804.6 359.9,849.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M360.9,850.6 Q219.7,850.1 80.6,849.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M80.7,850.1 Q79.3,805.4 79.2,760.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="220.0" y="793.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="220.0" dy="0">Challenger model</tspan></text>
+<text x="220.0" y="814.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="220.0" dy="0">LightGBM / XGBoost</tspan><tspan x="220.0" dy="16">Optuna tuning</tspan></text>
+<rect x="294.7" y="749.6" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M294.8,749.3 Q324.7,749.4 353.9,750.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M293.5,748.3 Q322.6,749.8 352.4,750.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M353.7,749.1 Q353.3,761.4 354.9,770.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M352.7,749.2 Q354.8,761.5 355.2,770.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M353.9,769.0 Q323.0,770.6 293.2,769.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M354.8,770.1 Q325.7,770.2 292.6,769.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M293.8,770.6 Q293.4,758.7 293.9,749.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M292.3,770.1 Q296.0,760.5 293.1,748.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="324" y="764" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="324" dy="0">planned</tspan></text>
+<rect x="419.9" y="760.2" width="410" height="90" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M420.3,759.2 Q624.3,759.8 830.9,759.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M831.0,760.1 Q830.1,805.0 829.8,849.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M829.5,849.0 Q625.4,851.3 420.6,849.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M420.5,850.5 Q420.7,805.4 419.7,759.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="625.0" y="793.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="625.0" dy="0">📈 MLflow</tspan></text>
+<text x="625.0" y="814.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="625.0" dy="0">experiment tracking · model registry</tspan><tspan x="625.0" dy="16">champion / challenger</tspan></text>
+<rect x="764.1" y="750.6" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M763.9,750.4 Q793.1,750.8 824.3,750.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M763.8,749.3 Q791.8,751.4 822.4,748.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M824.0,751.0 Q822.7,761.2 824.1,769.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M823.5,751.0 Q825.3,758.4 825.3,769.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M824.8,770.5 Q792.9,769.6 764.8,769.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M824.0,771.5 Q796.4,770.0 764.1,771.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M764.2,770.6 Q764.6,758.8 764.1,749.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M763.3,770.4 Q761.9,760.8 763.7,750.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="794" y="764" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="794" dy="0">planned</tspan></text>
+<path d="M1295.7,409.7 Q1294.6,442.7 1296.0,477.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1294.2,478.3 Q758.8,479.3 219.7,478.6" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M219.3,478.2 Q220.5,520.3 220.6,559.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M213.7,546.8 Q215.8,554.3 220.1,560.2" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M225.7,547.5 Q223.5,554.8 220.1,560.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="635.6" y="466" width="128.8" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="700" y="478" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="700" dy="0">train / val / test</tspan></text>
+<path d="M359.5,624.2 Q389.7,625.4 420.5,625.0" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M406.5,630.5 Q413.2,628.2 419.9,626.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M407.0,618.2 Q412.9,623.2 420.7,624.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M619.2,625.4 Q641.1,624.8 660.7,624.6" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M647.1,631.8 Q653.1,626.8 660.7,625.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M647.6,619.0 Q654.7,622.4 659.2,624.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M359.1,805.1 Q389.0,805.8 419.7,805.6" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M406.2,810.6 Q413.6,808.3 421.0,805.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M407.6,798.1 Q413.6,802.8 420.9,805.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="361.9" y="793.0" width="56.199999999999996" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="390.0" y="805.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="390.0" dy="0">log run</tspan></text>
+<path d="M299.7,690.8 Q299.9,710.5 300.6,730.3" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M299.9,730.8 Q409.1,731.3 519.1,729.2" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M519.6,730.4 Q519.0,744.1 519.7,760.9" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M513.5,747.3 Q518.1,754.5 520.1,759.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M526.0,746.3 Q522.4,753.6 520.9,759.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="339.0" y="718" width="142.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="410" y="730" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="410" dy="0">log params / metrics</tspan></text>
+<rect x="940.3" y="545.4" width="180" height="55" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M940.1,545.7 Q1030.3,546.0 1119.1,544.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M940.5,546.0 Q1030.7,545.4 1119.7,545.5" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1119.6,545.9 Q1120.0,572.9 1120.0,600.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1118.5,543.4 Q1120.9,571.5 1119.8,599.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1119.6,600.4 Q1029.2,600.3 940.5,600.7" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1119.5,600.2 Q1032.4,598.1 939.3,599.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M939.2,599.6 Q939.3,571.8 939.8,545.2" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M938.8,599.4 Q938.7,574.3 940.3,544.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="1030.0" y="576.5" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1030.0" dy="0">🧑‍💼 Credit officer</tspan></text>
+<rect x="940.5" y="680.0" width="200" height="90" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M939.6,679.0 Q1040.0,680.0 1140.9,680.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M939.5,678.4 Q1042.4,678.6 1140.0,681.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1140.1,680.7 Q1140.4,724.9 1139.9,770.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1139.5,679.6 Q1141.1,726.3 1140.3,768.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1140.0,770.5 Q1040.1,768.8 939.6,771.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1141.7,769.6 Q1040.9,768.1 941.1,769.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M939.4,770.0 Q941.2,725.7 940.0,679.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M939.9,769.8 Q938.2,724.2 940.4,680.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="1040.0" y="713.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1040.0" dy="0">🖥️ Frontend</tspan></text>
+<text x="1040.0" y="734.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1040.0" dy="0">Vue 3 + Vite</tspan><tspan x="1040.0" dy="16">nginx :5180</tspan></text>
+<rect x="1219.7" y="640.2" width="280" height="140" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M1220.5,639.6 Q1359.1,641.4 1499.7,640.7" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1219.3,641.1 Q1360.2,641.1 1499.5,640.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1500.6,640.5 Q1501.3,710.2 1500.4,779.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1501.0,641.0 Q1499.9,712.4 1500.3,780.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1500.3,780.2 Q1360.2,779.1 1220.7,779.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1501.6,778.6 Q1360.9,777.6 1218.3,779.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1219.8,780.5 Q1219.0,710.5 1220.8,640.7" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1218.7,778.9 Q1221.2,707.8 1219.4,640.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="1360.0" y="682.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1360.0" dy="0">⚡ Scoring API</tspan></text>
+<text x="1360.0" y="703.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1360.0" dy="0">FastAPI :8010 · Alembic</tspan><tspan x="1360.0" dy="16">PD + reason codes</tspan><tspan x="1360.0" dy="16">approve / review / decline</tspan><tspan x="1360.0" dy="16">GET /monitoring/drift</tspan></text>
+<path d="M1580,651 L1580,769 A120.0,11 0 0 0 1820,769 L1820,651 A120.0,11 0 0 0 1580,651 Z" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<ellipse cx="1700.0" cy="651" rx="120.0" ry="11" stroke="#1e1e1e" stroke-width="1.6" fill="#ffffff"/>
+<text x="1700.0" y="701.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="15" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="1700.0" dy="0">PostgreSQL 17</tspan></text>
+<text x="1700.0" y="721.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1700.0" dy="0">model_versions</tspan><tspan x="1700.0" dy="16">credit_applications</tspan><tspan x="1700.0" dy="16">(soft delete)</tspan></text>
+<rect x="1580.1" y="544.6" width="240" height="60" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1579.7,544.7 Q1699.1,546.2 1820.5,545.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1820.2,544.4 Q1820.4,575.5 1819.5,605.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1819.6,604.6 Q1699.2,606.3 1579.4,605.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1580.9,605.6 Q1579.5,574.6 1579.5,544.2" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1700.0" y="571.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1700.0" dy="0">☸️ Kubernetes + Helm</tspan></text>
+<text x="1700.0" y="592.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1700.0" dy="0">HPA · Istio gateway</tspan></text>
+<rect x="1754.4" y="534.8" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1754.9,535.6 Q1785.3,535.9 1813.6,534.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1753.8,534.1 Q1785.1,534.2 1813.9,533.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1814.4,534.3 Q1814.1,546.2 1814.2,555.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1814.1,535.5 Q1812.7,545.9 1812.4,554.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1814.5,554.0 Q1784.6,553.9 1754.1,555.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1815.4,554.9 Q1783.5,557.2 1752.9,556.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1754.8,554.2 Q1753.5,545.4 1754.1,535.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1755.5,553.8 Q1755.1,547.2 1755.4,533.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1784" y="549" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1784" dy="0">planned</tspan></text>
+<rect x="1220.8" y="806.0" width="280" height="60" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1220.9,805.9 Q1359.7,805.0 1500.9,805.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1499.2,806.0 Q1498.6,835.2 1499.6,866.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1500.9,865.7 Q1360.1,865.0 1219.9,864.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1219.9,864.5 Q1218.9,834.1 1219.4,805.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1360.0" y="831.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1360.0" dy="0">Model router</tspan></text>
+<text x="1360.0" y="852.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1360.0" dy="0">A/B · shadow · canary</tspan></text>
+<rect x="1434.6" y="795.1" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1434.7,795.8 Q1464.7,794.1 1494.7,795.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1432.9,793.7 Q1461.9,795.9 1493.4,794.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1494.5,795.9 Q1493.3,804.3 1493.6,815.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1494.7,793.4 Q1491.5,805.8 1492.6,814.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1494.8,815.4 Q1463.7,815.0 1433.6,814.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1494.4,814.0 Q1466.1,814.0 1432.7,813.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1433.8,815.1 Q1434.7,805.3 1433.9,795.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1433.1,815.9 Q1434.8,803.6 1435.3,793.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1464" y="809" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1464" dy="0">planned</tspan></text>
+<rect x="1579.9" y="805.4" width="240" height="60" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1579.1,805.1 Q1698.8,805.2 1820.0,805.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1820.0,804.2 Q1819.0,834.5 1819.4,865.2" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1820.6,864.9 Q1698.9,865.0 1580.0,864.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1580.6,865.4 Q1578.8,834.9 1579.8,805.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1700.0" y="831.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1700.0" dy="0">Online features</tspan></text>
+<text x="1700.0" y="852.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1700.0" dy="0">Feast → Redis</tspan></text>
+<rect x="1754.5" y="795.2" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1753.1,796.0 Q1782.7,794.6 1814.9,794.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1753.7,796.0 Q1786.2,792.6 1815.0,796.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1815.0,794.8 Q1814.4,804.8 1814.7,815.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1814.6,795.1 Q1813.4,805.9 1814.6,814.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1814.1,815.5 Q1783.1,815.1 1753.4,814.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1814.6,815.2 Q1781.6,814.0 1754.1,816.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1753.6,815.9 Q1753.3,804.6 1754.5,794.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1755.0,816.4 Q1755.6,804.6 1752.3,793.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1784" y="809" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1784" dy="0">planned</tspan></text>
+<path d="M1030.2,600.4 Q1028.9,638.7 1029.1,680.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1023.4,667.7 Q1026.7,672.8 1029.1,680.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1036.5,666.6 Q1032.4,674.4 1030.2,680.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1139.3,725.3 Q1179.5,724.4 1219.4,724.6" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1207.8,731.8 Q1212.3,729.3 1220.3,724.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1207.9,719.3 Q1213.5,723.3 1220.6,724.6" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1142.0" y="688" width="76.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1180" y="700" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1180" dy="0">/gateway/*</tspan></text>
+<path d="M1499.8,710.5 Q1539.8,709.0 1579.9,710.7" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1567.6,716.8 Q1572.9,713.6 1580.1,710.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1566.5,703.4 Q1573.7,706.0 1580.3,710.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1502.0" y="678" width="76.0" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1540" y="690" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1540" dy="0">SQLAlchemy</tspan></text>
+<path d="M520.4,689.4 Q521.0,703.9 519.5,720.3" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M519.4,720.5 Q695.3,721.0 870.4,720.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M869.7,720.9 Q869.9,673.5 869.0,625.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M871.0,625.0 Q1101.3,623.9 1329.5,625.2" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1330.1,625.6 Q1329.2,633.7 1329.8,640.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1324.0,627.0 Q1326.6,632.8 1329.2,641.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1336.8,626.7 Q1332.9,634.5 1329.8,640.1" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1132.3" y="613" width="135.39999999999998" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1200" y="625" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="1200" dy="0">nạp 1 lần / process</tspan></text>
+<path d="M1359.5,805.9 Q1359.2,791.5 1360.2,779.8" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1365.8,793.7 Q1362.0,786.0 1360.0,780.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1354.6,793.9 Q1357.5,785.8 1360.3,780.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1499.3,835.4 Q1539.1,835.8 1580.0,835.8" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1566.1,840.1 Q1573.6,838.4 1580.7,835.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1566.8,829.7 Q1574.0,832.7 1579.5,835.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1649.7,410.2 Q1648.6,425.0 1650.3,440.2" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1649.0,440.1 Q1750.0,440.0 1849.0,440.1" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1849.0,440.6 Q1849.4,638.8 1850.3,835.6" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1849.2,834.3 Q1836.1,833.9 1819.4,835.1" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1832.8,828.7 Q1827.4,831.3 1819.8,835.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1833.4,841.7 Q1827.9,837.2 1820.3,835.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M829.8,835.1 Q1025.7,833.9 1219.1,834.0" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1206.9,841.6 Q1212.6,838.0 1220.1,835.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1206.1,828.4 Q1212.4,832.1 1220.7,835.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="968.8" y="823" width="102.39999999999999" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1020" y="835" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1020" dy="0">champion model</tspan></text>
+<path d="M529.1,400.9 Q554.9,398.7 580.8,400.1" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M579.6,400.9 Q578.7,432.2 580.2,462.5" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M579.2,461.3 Q1140.6,461.7 1699.5,462.7" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1699.7,462.5 Q1699.7,504.6 1699.3,546.0" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1694.9,531.1 Q1697.6,538.5 1699.9,545.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1706.9,531.8 Q1702.6,539.3 1700.5,544.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1555.4" y="450" width="89.19999999999999" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1600" y="462" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1600" dy="0">deploy image</tspan></text>
+<rect x="79.5" y="1001.0" width="300" height="110" rx="10" fill="#ffffff" stroke="none"/>
+<path d="M80.9,999.9 Q230.0,999.6 380.4,1000.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M81.1,1000.8 Q227.9,1000.6 378.5,998.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M380.5,999.6 Q380.6,1055.4 379.2,1109.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M379.2,998.7 Q379.0,1054.3 378.9,1109.8" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M379.1,1109.7 Q230.2,1109.7 79.2,1110.2" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M379.3,1109.6 Q229.1,1109.4 78.5,1111.4" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M80.1,1109.3 Q81.1,1056.3 79.8,999.3" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M78.4,1109.8 Q79.0,1055.0 79.7,999.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<text x="230.0" y="1035.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#1e1e1e" text-anchor="middle" font-weight="bold"><tspan x="230.0" dy="0">📊 Drift report (PSI)</tspan></text>
+<text x="230.0" y="1056.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="230.0" dy="0">so phân phối feature</tspan><tspan x="230.0" dy="16">đơn gần nhất vs train</tspan><tspan x="230.0" dy="16">(endpoint trong API)</tspan></text>
+<rect x="449.2" y="999.5" width="260" height="110" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M450.2,999.4 Q579.3,1000.4 709.2,999.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M710.2,1000.6 Q711.3,1054.5 709.7,1109.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M710.9,1109.3 Q580.9,1111.0 449.6,1110.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M450.9,1110.9 Q449.2,1054.5 449.6,1000.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="580.0" y="1051.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="580.0" dy="0">🔭 OpenTelemetry</tspan></text>
+<text x="580.0" y="1072.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="580.0" dy="0">traces · metrics · logs</tspan></text>
+<rect x="644.0" y="990.2" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M644.6,989.8 Q673.3,989.7 703.2,990.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M644.7,990.2 Q674.5,990.2 705.6,989.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M703.6,990.4 Q704.6,999.8 704.6,1010.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M704.5,989.1 Q703.5,1000.0 704.6,1010.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M705.0,1010.0 Q674.8,1008.8 643.8,1010.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M704.2,1011.0 Q676.1,1011.0 643.5,1011.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M643.2,1010.5 Q644.1,1000.4 644.3,989.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M645.7,1010.6 Q644.7,997.7 643.6,990.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="674" y="1004" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="674" dy="0">planned</tspan></text>
+<rect x="780.9" y="999.9" width="230" height="110" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M780.0,1000.0 Q893.6,999.3 1010.2,1000.2" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1010.5,1000.2 Q1009.8,1054.7 1010.0,1109.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1009.8,1110.9 Q893.7,1108.9 779.2,1110.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M779.9,1109.4 Q779.0,1054.5 780.0,1000.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="895.0" y="1043.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="895.0" dy="0">🔥 Prometheus</tspan></text>
+<text x="895.0" y="1064.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="895.0" dy="0">latency · RPS · lỗi</tspan><tspan x="895.0" dy="16">phân phối PD</tspan></text>
+<rect x="943.9" y="990.4" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M944.6,989.2 Q973.5,989.4 1004.7,990.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M945.7,989.1 Q974.9,988.3 1002.8,988.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1003.5,989.8 Q1004.2,1001.3 1003.4,1010.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1004.4,988.9 Q1003.7,997.6 1004.3,1009.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1004.5,1010.6 Q974.6,1009.2 943.1,1009.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1003.4,1009.8 Q975.9,1008.4 943.1,1011.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M944.2,1010.2 Q944.1,1000.4 944.2,989.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M945.1,1010.7 Q945.7,1000.6 943.3,990.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="974" y="1004" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="974" dy="0">planned</tspan></text>
+<rect x="1079.2" y="999.3" width="230" height="110" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1079.4,1000.4 Q1193.9,999.5 1310.0,999.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1309.4,1000.3 Q1309.0,1054.7 1310.4,1110.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1310.0,1109.3 Q1196.4,1110.2 1079.6,1109.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1079.0,1109.3 Q1078.8,1054.6 1080.6,1000.9" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1195.0" y="1043.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1195.0" dy="0">🌀 Grafana</tspan></text>
+<text x="1195.0" y="1064.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1195.0" dy="0">dashboard</tspan><tspan x="1195.0" dy="16">model + hệ thống</tspan></text>
+<rect x="1244.0" y="990.0" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1244.7,990.0 Q1274.5,989.8 1303.2,989.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1243.2,990.1 Q1275.3,989.0 1302.8,989.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1304.1,989.2 Q1304.7,1000.7 1303.2,1010.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1305.2,988.3 Q1305.6,999.3 1304.8,1010.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1304.7,1010.5 Q1275.4,1008.9 1243.6,1011.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1305.1,1009.8 Q1273.7,1009.2 1245.8,1011.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1244.2,1009.7 Q1243.3,1000.9 1244.4,990.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1242.9,1008.9 Q1242.3,998.2 1242.4,989.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1274" y="1004" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1274" dy="0">planned</tspan></text>
+<rect x="1379.6" y="1000.1" width="200" height="110" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1379.6,999.5 Q1479.5,1000.6 1580.7,1001.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1580.9,1000.6 Q1580.5,1053.9 1580.8,1111.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1580.7,1109.5 Q1481.0,1109.0 1380.4,1110.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1380.0,1110.2 Q1380.7,1055.5 1379.5,999.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1480.0" y="1051.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1480.0" dy="0">🪵 Loki</tspan></text>
+<text x="1480.0" y="1072.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1480.0" dy="0">log tập trung</tspan></text>
+<rect x="1513.9" y="990.3" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1514.0,989.6 Q1545.1,988.9 1574.9,989.7" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1512.2,991.0 Q1546.3,989.1 1574.8,990.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1573.7,989.1 Q1573.9,1000.5 1574.1,1009.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1573.2,991.2 Q1573.6,998.5 1573.4,1010.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1573.7,1010.4 Q1544.2,1010.0 1513.1,1009.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1572.6,1011.3 Q1545.4,1009.8 1513.8,1008.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1514.4,1009.3 Q1515.3,999.2 1514.3,989.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1514.6,1009.1 Q1516.2,998.9 1513.5,991.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1544" y="1004" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1544" dy="0">planned</tspan></text>
+<rect x="1639.3" y="999.8" width="190" height="110" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M1639.5,1000.3 Q1734.5,1000.6 1830.4,999.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1829.5,1000.4 Q1829.9,1054.0 1829.0,1110.4" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1829.8,1109.3 Q1735.9,1111.4 1639.1,1109.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1639.6,1110.8 Q1640.6,1053.9 1639.3,1000.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1735.0" y="1043.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1735.0" dy="0">🚨 Alerting</tspan></text>
+<text x="1735.0" y="1064.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1735.0" dy="0">PSI &gt; 0.25</tspan><tspan x="1735.0" dy="16">default rate lệch</tspan></text>
+<rect x="1764.5" y="989.3" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1764.1,989.0 Q1795.4,989.0 1824.3,989.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1762.7,989.7 Q1795.1,990.6 1824.7,991.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.5,990.2 Q1822.8,998.9 1823.8,1010.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1823.2,988.5 Q1823.1,998.2 1824.2,1010.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.4,1010.7 Q1794.3,1010.8 1764.3,1009.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1824.9,1009.3 Q1794.1,1010.0 1762.4,1011.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1763.2,1010.0 Q1765.3,1000.0 1764.2,990.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1765.6,1008.7 Q1766.4,1002.5 1765.3,990.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1794" y="1004" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1794" dy="0">planned</tspan></text>
+<rect x="79.7" y="1170.4" width="630" height="80" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M80.5,1169.0 Q395.7,1171.3 709.1,1169.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M710.6,1170.0 Q708.7,1208.8 710.3,1250.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M709.2,1250.1 Q394.8,1250.6 80.2,1249.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M79.4,1250.6 Q79.5,1210.0 80.1,1169.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="395.0" y="1206.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="395.0" dy="0">Model monitoring theo vintage</tspan></text>
+<text x="395.0" y="1227.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="395.0" dy="0">calibration · AUC trên khoản vay đã đáo hạn (nhãn đến muộn)</tspan></text>
+<rect x="644.3" y="1160.7" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M644.4,1160.5 Q674.5,1158.8 704.7,1159.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M643.8,1160.4 Q671.9,1159.7 703.3,1160.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M704.4,1160.4 Q704.7,1168.9 703.3,1180.9" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M704.8,1158.8 Q704.1,1171.4 702.7,1181.0" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M704.5,1179.1 Q673.4,1181.1 644.6,1179.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M704.3,1178.5 Q671.8,1181.1 643.8,1179.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M643.7,1179.5 Q644.0,1170.2 643.2,1160.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M644.0,1178.4 Q645.1,1168.6 645.3,1159.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="674" y="1174" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="674" dy="0">planned</tspan></text>
+<rect x="779.9" y="1169.8" width="530" height="80" rx="10" fill="#f8f9fa" stroke="none"/>
+<path d="M780.7,1170.1 Q1044.0,1171.2 1310.8,1170.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1309.8,1170.4 Q1309.8,1209.5 1309.5,1249.2" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1310.8,1249.4 Q1044.6,1250.0 780.6,1251.0" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M779.9,1249.6 Q781.3,1208.8 780.7,1169.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<text x="1045.0" y="1206.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="16" fill="#868e96" text-anchor="middle" font-weight="bold"><tspan x="1045.0" dy="0">🔐 Secrets &amp; config</tspan></text>
+<text x="1045.0" y="1227.0" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12.5" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1045.0" dy="0">.env (hiện tại) → Vault / K8s Secrets</tspan></text>
+<rect x="1244.1" y="1159.0" width="60" height="20" rx="10" fill="#fff3bf" stroke="none"/>
+<path d="M1243.6,1160.2 Q1273.2,1160.2 1303.9,1160.2" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1242.9,1161.4 Q1274.0,1161.4 1304.9,1159.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1303.5,1159.7 Q1302.6,1169.7 1304.7,1180.8" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1304.6,1161.3 Q1306.3,1167.5 1304.8,1178.6" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1304.0,1179.1 Q1274.1,1179.3 1245.0,1180.4" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1305.4,1180.1 Q1271.9,1182.1 1244.7,1179.5" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1243.2,1179.3 Q1245.3,1168.8 1244.6,1159.1" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<path d="M1245.7,1179.1 Q1244.3,1169.7 1243.1,1159.3" stroke="#868e96" stroke-width="1" fill="none" stroke-linecap="round"/>
+<text x="1274" y="1174" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="11" fill="#5c5f66" text-anchor="middle" font-weight="normal"><tspan x="1274" dy="0">planned</tspan></text>
+<path d="M1220.5,759.6 Q1200.8,760.6 1179.5,759.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1180.2,759.3 Q1179.2,830.8 1179.3,899.9" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M1180.9,899.4 Q704.7,900.1 229.6,899.5" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M230.4,900.7 Q228.9,949.0 230.4,999.1" stroke="#1e1e1e" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M223.2,986.5 Q227.9,993.0 229.7,1000.0" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M237.0,986.1 Q233.5,992.8 229.8,999.9" stroke="#1e1e1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="538.9" y="888" width="122.19999999999999" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="600" y="900" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#1e1e1e" text-anchor="middle" font-weight="normal"><tspan x="600" dy="0">drift theo cửa sổ</tspan></text>
+<path d="M1499.9,760.6 Q1520.7,759.3 1539.3,759.0" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1539.3,760.6 Q1540.9,838.9 1539.7,915.3" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1539.5,915.6 Q1060.4,915.2 579.0,914.1" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M579.3,915.8 Q581.1,957.3 580.7,999.7" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M573.3,987.1 Q575.7,993.4 580.6,999.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M585.3,986.4 Q581.7,994.0 579.4,999.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="981.8" y="903" width="36.4" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1000" y="915" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1000" dy="0">OTLP</tspan></text>
+<path d="M710.2,1054.5 Q746.1,1053.7 779.6,1054.8" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M766.6,1060.3 Q773.6,1056.8 779.4,1055.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M767.6,1049.6 Q773.6,1052.4 781.0,1055.6" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1010.0,1055.8 Q1044.6,1055.1 1080.0,1054.8" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1066.4,1061.8 Q1072.6,1057.5 1080.6,1054.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1067.5,1050.0 Q1074.9,1052.1 1080.9,1054.2" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1380.6,1055.8 Q1345.4,1054.3 1309.1,1056.0" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1323.6,1048.7 Q1315.7,1053.0 1310.7,1055.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1323.6,1061.4 Q1315.6,1058.3 1310.8,1054.1" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M380.1,1030.1 Q400.6,1031.3 419.4,1031.0" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M419.6,1030.0 Q421.1,1080.0 419.2,1129.5" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M419.0,1130.8 Q1076.7,1130.1 1734.4,1129.3" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1735.7,1129.6 Q1735.6,1121.2 1734.0,1110.2" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1741.7,1123.7 Q1739.2,1117.3 1735.9,1109.7" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1728.2,1122.6 Q1733.2,1116.2 1734.3,1109.3" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1085.1" y="1118" width="29.799999999999997" height="18" fill="#ffffff" opacity="0.92"/>
+<text x="1100" y="1130" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1100" dy="0">PSI</tspan></text>
+<path d="M1830.9,1040.3 Q1861.3,1040.8 1889.3,1040.9" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1890.6,1039.4 Q1890.5,628.7 1890.2,214.4" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1889.3,215.5 Q1859.5,215.5 1830.9,215.9" stroke="#868e96" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6"/>
+<path d="M1843.9,208.1 Q1836.2,213.4 1830.2,215.8" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M1843.1,221.9 Q1837.8,217.2 1829.3,215.5" stroke="#868e96" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<rect x="1852.0" y="628" width="76.0" height="34" fill="#ffffff" opacity="0.92"/>
+<text x="1890" y="640" font-family="Virgil, 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive" font-size="12" fill="#868e96" text-anchor="middle" font-weight="normal"><tspan x="1890" dy="0">trigger</tspan><tspan x="1890" dy="16">retraining</tspan></text>
+</svg>
