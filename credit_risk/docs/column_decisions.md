@@ -1,6 +1,6 @@
 # Quyết định về các cột dữ liệu
 
-> File này được tạo tự động bởi `notebooks/label_and_leakage.ipynb`. Không sửa tay; sửa trong notebook rồi chạy lại.
+> File này được tạo tự động bởi `notebooks/01_label_and_leakage.ipynb`. Không sửa tay; sửa trong notebook rồi chạy lại.
 
 - Số khoản vay sau khi lọc: **776,277**
 - Tỉ lệ vỡ nợ: **15.15%**

@@ -1,8 +1,8 @@
 """Train, verify, calibrate and evaluate the credit scoring model, then write the artifact.
 
-    python -m credit_model.train            # from the credit-risk/ folder
+    python -m credit_model.train            # from the credit_risk/ folder
 
-Inputs come from notebooks/split_and_eda.ipynb (data/processed/splits/). Realised profit per
+Inputs come from notebooks/02_split_and_eda.ipynb (data/processed/splits/). Realised profit per
 loan (total_pymnt − funded_amnt) is read from the raw data for evaluation only, never as a feature.
 """
 
